@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAS 오리엔테이션 | 중앙기독고등학교</title>
+
+  <!-- Reveal.js CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/simple.css" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Noto+Serif+KR:wght@400;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Root Variables ─── */
+    :root {
+      --navy:   #0d1b2a;
+      --blue:   #1b4f8a;
+      --sky:    #2d7dd2;
+      --gold:   #c9a84c;
+      --cream:  #fdf8f0;
+      --light:  #f0f4f8;
+      --text:   #1a1a2e;
+      --muted:  #5a6a7a;
+      --white:  #ffffff;
+      --radius: 12px;
+    }
+
+    /* ─── Base Reveal Overrides ─── */
+    .reveal-viewport {
+      background: var(--cream);
+    }
+    .reveal .slides {
+      font-family: 'Noto Sans KR', sans-serif;
+      color: var(--text);
+    }
+    .reveal section {
+      text-align: left;
+      padding: 0;
+    }
+
+    /* ─── SLIDE WRAPPERS ─── */
+    .slide-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 3rem 4rem;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ─── Title Slide ─── */
+    .slide-title {
+      background: var(--white);
+      color: var(--navy);
+      align-items: flex-start;
+      border-left: 6px solid var(--blue);
+    }
+    .slide-title::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 420px; height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(45,125,210,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .slide-title::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .title-eyebrow {
+      font-size: .75rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--blue);
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+    .title-main {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3.8rem;
+      line-height: 1.1;
+      color: var(--navy);
+      margin: 0 0 .5rem;
+    }
+    .title-main span {
+      color: var(--blue);
+    }
+    .title-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+    }
+    .title-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--light);
+      border: 1px solid rgba(27,79,138,.18);
+      border-radius: 999px;
+      padding: .45rem 1.1rem;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+    .title-badge-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .title-deco {
+      position: absolute;
+      right: 3.5rem; bottom: 2.5rem;
+      text-align: right;
+      font-size: .7rem;
+      color: var(--muted);
+      opacity: .5;
+      line-height: 1.8;
+    }
+
+    /* ─── Section Header ─── */
+    .slide-section {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--navy) 100%);
+      color: var(--white);
+      align-items: center;
+      text-align: center;
+    }
+    .section-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 8rem;
+      line-height: 1;
+      color: rgba(255,255,255,.06);
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      user-select: none;
+    }
+    .section-tag {
+      font-size: .7rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: .8rem;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.8rem;
+      color: var(--white);
+      margin: 0;
+      position: relative;
+    }
+
+    /* ─── Content Slide ─── */
+    .slide-content {
+      background: var(--white);
+    }
+    .content-header {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      margin-bottom: 2rem;
+    }
+    .content-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .content-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0;
+      line-height: 1.2;
+    }
+    .content-title small {
+      display: block;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: .75rem;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: .15rem;
+    }
+    .slide-rule {
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--sky), transparent);
+      border: none;
+      margin: 0 0 1.8rem;
+      border-radius: 2px;
+    }
+
+    /* ─── Bullet List ─── */
+    .bullet-list {
+      list-style: none;
+      margin: 0; padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
+    }
+    .bullet-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: .8rem;
+      font-size: .95rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .bullet-list li::before {
+      content: '';
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--sky);
+      margin-top: .45rem;
+      flex-shrink: 0;
+    }
+    .bullet-list li strong {
+      color: var(--blue);
+    }
+    .bullet-list.gold li::before { background: var(--gold); }
+    .bullet-list.sm li { font-size: .85rem; }
+
+    /* ─── CAS 3-Column Cards ─── */
+    .cas-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: .5rem;
+    }
+    .cas-card {
+      border-radius: var(--radius);
+      padding: 1.2rem 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .cas-card.c { background: linear-gradient(135deg, #e8f4fd, #c8e6fa); }
+    .cas-card.a { background: linear-gradient(135deg, #e8faf0, #c0f0d4); }
+    .cas-card.s { background: linear-gradient(135deg, #fff3e0, #ffe0b2); }
+    .cas-card-letter {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3rem;
+      line-height: 1;
+      opacity: .12;
+      position: absolute;
+      bottom: -.3rem; right: .3rem;
+      color: var(--navy);
+    }
+    .cas-card-badge {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .2rem .6rem;
+      border-radius: 999px;
+      margin-bottom: .6rem;
+      display: inline-block;
+    }
+    .cas-card.c .cas-card-badge { background:#1b4f8a; color:#fff; }
+    .cas-card.a .cas-card-badge { background:#1a7a4c; color:#fff; }
+    .cas-card.s .cas-card-badge { background:#b35c00; color:#fff; }
+    .cas-card-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: .4rem;
+    }
+    .cas-card-desc {
+      font-size: .78rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ─── LO Grid ─── */
+    .lo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: .7rem;
+    }
+    .lo-item {
+      background: var(--light);
+      border-radius: var(--radius);
+      padding: .9rem .75rem;
+      border-left: 3px solid var(--sky);
+      position: relative;
+    }
+    .lo-item:nth-child(4n+1) { border-color: #2d7dd2; }
+    .lo-item:nth-child(4n+2) { border-color: #1a7a4c; }
+    .lo-item:nth-child(4n+3) { border-color: #b35c00; }
+    .lo-item:nth-child(4n)   { border-color: #7b2d8b; }
+    .lo-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: rgba(0,0,0,.1);
+      line-height: 1;
+      margin-bottom: .3rem;
+    }
+    .lo-title {
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+      margin-bottom: .2rem;
+    }
+    .lo-ko {
+      font-size: .72rem;
+      color: var(--muted);
+    }
+    .lo-note {
+      font-size: .7rem;
+      margin-top: .3rem;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    /* ─── Steps ─── */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: .9rem;
+      background: var(--light);
+      border-radius: var(--radius);
+      padding: .75rem 1rem;
+    }
+    .step-num {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: .05rem;
+    }
+    .step-body {}
+    .step-title {
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: .15rem;
+    }
+    .step-desc {
+      font-size: .78rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* ─── Condition Badges ─── */
+    .cond-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .8rem;
+    }
+    .cond-card {
+      background: var(--light);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+      display: flex;
+      gap: .8rem;
+      align-items: flex-start;
+    }
+    .cond-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      margin-top: .05rem;
+    }
+    .cond-title {
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: .25rem;
+    }
+    .cond-desc {
+      font-size: .77rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .highlight-tag {
+      display: inline-block;
+      background: var(--blue);
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: .15rem .65rem;
+      margin-bottom: .35rem;
+    }
+    .highlight-tag.gold { background: var(--gold); color: var(--navy); }
+
+    /* ─── Reflection Timing ─── */
+    .reflect-flow {
+      display: flex;
+      gap: .6rem;
+      align-items: stretch;
+    }
+    .reflect-node {
+      flex: 1;
+      border-radius: var(--radius);
+      padding: 1rem .85rem;
+      position: relative;
+    }
+    .reflect-node.before { background: #e8f4fd; border-top: 4px solid #2d7dd2; }
+    .reflect-node.during { background: #e8faf0; border-top: 4px solid #1a7a4c; }
+    .reflect-node.after  { background: #fff3e0; border-top: 4px solid #b35c00; }
+    .reflect-node-label {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: .4rem;
+    }
+    .reflect-node.before .reflect-node-label { color: #1b4f8a; }
+    .reflect-node.during .reflect-node-label { color: #1a7a4c; }
+    .reflect-node.after  .reflect-node-label { color: #b35c00; }
+    .reflect-node-title {
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: .35rem;
+    }
+    .reflect-node ul {
+      margin: 0; padding: 0;
+      list-style: none;
+      font-size: .75rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .reflect-node ul li::before {
+      content: '· ';
+      color: var(--sky);
+    }
+    .reflect-arrow {
+      align-self: center;
+      font-size: 1.2rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    /* ─── Tips ─── */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .8rem;
+    }
+    .tip-card {
+      background: var(--light);
+      border-radius: var(--radius);
+      padding: 1rem;
+      border-bottom: 3px solid var(--sky);
+    }
+    .tip-emoji { font-size: 1.5rem; margin-bottom: .4rem; }
+    .tip-title {
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: .3rem;
+    }
+    .tip-body {
+      font-size: .75rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ─── Q&A Slide ─── */
+    .slide-qa {
+      background: var(--white);
+      color: var(--navy);
+      text-align: center;
+      align-items: center;
+      border-top: 5px solid var(--blue);
+    }
+    .qa-circle {
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      border: 3px solid var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 3rem;
+      color: var(--blue);
+      margin: 0 auto 1.5rem;
+      position: relative;
+    }
+    .qa-circle::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 1px solid rgba(27,79,138,.15);
+    }
+    .qa-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.8rem;
+      margin: 0 0 .8rem;
+      color: var(--navy);
+    }
+    .qa-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+    .qa-contacts {
+      display: flex;
+      gap: .8rem;
+      justify-content: center;
+    }
+    .qa-contact {
+      background: var(--light);
+      border: 1px solid rgba(27,79,138,.12);
+      border-radius: var(--radius);
+      padding: .65rem 1.2rem;
+      font-size: .82rem;
+      color: var(--text);
+    }
+    .qa-contact strong {
+      display: block;
+      color: var(--blue);
+      font-size: .7rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: .15rem;
+    }
+
+    /* ─── Slide number ─── */
+    .reveal .slide-number {
+      background: transparent;
+      color: var(--muted);
+      font-size: .7rem;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    /* ─── Progress bar ─── */
+    .reveal .progress {
+      height: 3px;
+      background: rgba(27,79,138,.15);
+    }
+    .reveal .progress span {
+      background: var(--gold);
+    }
+
+    /* ─── Fragment animations ─── */
+    .reveal .fragment.highlight-current-blue.current-fragment {
+      color: var(--sky);
+    }
+
+    /* ─── Responsive tweaks ─── */
+    @media (max-width: 900px) {
+      .slide-wrap { padding: 2rem; }
+      .title-main { font-size: 2.8rem; }
+      .cas-cards, .tips-grid { grid-template-columns: 1fr; }
+      .lo-grid { grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ══════════════════════════════════
+         SLIDE 1 · TITLE
+    ══════════════════════════════════ -->
+    <section>
+      <div class="slide-wrap slide-title">
+        <p class="title-eyebrow">중앙기독고등학교 · IB Diploma Programme</p>
+        <h1 class="title-main">CAS<br><span>오리엔테이션</span></h1>
+        <p class="title-sub">Creativity · Activity · Service</p>
+        <div class="title-badge">
+          <span class="title-badge-dot"></span>
+          11학년 1학기 · CAS 입문 안내
+        </div>
+        <div class="title-deco">
+          중앙기독고등학교<br>
+          IB CAS 담당 교사
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         SLIDE 2 · CAS란?
+    ══════════════════════════════════ -->
+    <section>
+      <div class="slide-wrap slide-content">
+        <div class="content-header">
+          <div class="content-icon">📖</div>
+          <h2 class="content-title">
+            <small>Section 01</small>
+            CAS란 무엇인가?
+          </h2>
+        </div>
+        <hr class="slide-rule" />
+
+        <p style="font-size:.88rem; color:var(--muted); margin: 0 0 1.2rem; line-height:1.6;">
+          CAS는 IB Diploma Programme의 핵심 구성 요소로, 학업 너머 <strong style="color:var(--blue)">전인적 성장</strong>을 위한 실천 중심 교육 활동입니다.
+        </p>
+
+        <div class="cas-cards">
+          <div class="cas-card c">
+            <span class="cas-card-badge">C</span>
+            <div class="cas-card-name">Creativity<br>창의성</div>
+            <div class="cas-card-desc">예술, 디자인, 콘텐츠 기획, 글쓰기 등 새로운 아이디어를 탐색하고 표현하는 활동</div>
+            <div class="cas-card-letter">C</div>
+          </div>
+          <div class="cas-card a">
+            <span class="cas-card-badge">A</span>
+            <div class="cas-card-name">Activity<br>신체 활동</div>
+            <div class="cas-card-desc">하이킹, 스포츠, 환경 정화 등 몸을 사용하여 건강을 증진하고 도전하는 활동</div>
+            <div class="cas-card-letter">A</div>
+          </div>
+          <div class="cas-card s">
+            <span class="cas-card-badge">S</span>
+            <div class="cas-card-name">Service<br>봉사</div>
+            <div class="cas-card-desc">공동체의 실제 필요에 자발적으로 응답하며, 공감 능력과 윤리적 책임을 기르는 활동</div>
+            <div class="cas-card-letter">S</div>
+          </div>
+        </div>
+
+        <div style="margin-top:1.2rem; background:var(--light); border-radius:var(--radius); padding:.85rem 1rem; font-size:.8rem; color:var(--muted); border-left: 3px solid var(--gold);">
+          💡 <strong style="color:var(--navy)">중앙기독고의 CAS는</strong> 단순 체험이 아닌, 하나님 나라의 소명을 실천하고 공동체 속에서 자신을 성장시키는 인격적 배움의 과정입니다.
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         SLIDE 3 · 이수 요건
+    ══════════════════════════════════ -->
+    <section>
+      <div class="slide-wrap slide-content">
+        <div class="content-header">
+          <div class="content-icon">✅</div>
+          <h2 class="content-title">
+            <small>Section 02</small>
+            CAS 이수 요건
+          </h2>
+        </div>
+        <hr class="slide-rule" />
+
+        <div class="cond-grid">
+          <div class="cond-card">
+            <div class="cond-icon">📅</div>
+            <div>
+              <div class="highlight-tag">기간</div>
+              <div class="cond-title">최소 18개월 지속</div>
+              <div class="cond-desc">11학년 시작 ~ 12학년 종료까지<br>단기 몰아서 수행은 인정 불가. <strong>지속성</strong>이 핵심.</div>
+            </div>
+          </div>
+          <div class="cond-card">
+            <div class="cond-icon">🎨</div>
+            <div>
+              <div class="highlight-tag">영역</div>
+              <div class="cond-title">C · A · S 세 영역 모두 포함</div>
+              <div class="cond-desc">창의성, 신체 활동, 봉사 모두 균형 있게 경험해야 함.</div>
+            </div>
+          </div>
+          <div class="cond-card">
+            <div class="cond-icon">🤝</div>
+            <div>
+              <div class="highlight-tag">프로젝트</div>
+              <div class="cond-title">CAS 프로젝트 1개 이상</div>
+              <div class="cond-desc">2인 이상 팀 구성, 최소 1개월 이상,<br>공동체 필요에 응답하는 협업 프로젝트.</div>
+            </div>
+          </div>
+          <div class="cond-card">
+            <div class="cond-icon">📋</div>
+            <div>
+              <div class="highlight-tag">포트폴리오</div>
+              <div class="cond-title">CAS 포트폴리오 제출</div>
+              <div class="cond-desc">활동 제안서, 성찰 기록, 사진/결과물,<br>프로젝트 보고서 모두 포함.</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem; background:#e8f4fd; border-radius:var(--radius); padding:.75rem 1rem; display:flex; align-items:center; gap:.7rem;">
+          <span style="font-size:1.1rem;">⭐</span>
+          <span style="font-size:.8rem; color:var(--navy);">7가지 학습 성과(LO) 전체 충족 필수 — 모든 활동에 걸쳐 LO가 고르게 드러나야 합니다.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         SLIDE 4 · 운영 구조 (5단계)
+    ══════════════════════════════════ -->
+    <section>
+      <div class="slide-wrap slide-content">
+        <div class="content-header">
+          <div class="content-icon">🗂️</div>
+          <h2 class="content-title">
+            <small>Section 02</small>
+            CAS 운영 5단계
+          </h2>
+        </div>
+        <hr class="slide-rule" />
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <div class="step-title">오리엔테이션 & 사례 분석</div>
+              <div class="step-desc">11학년 1학기 초 — CAS 개념·목적·활동 유형 이해, 실제 사례 분석</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <div class="step-title">활동 제안서 제출 및 교사 승인</div>
+              <div class="step-desc">계획 활동을 제안서 양식으로 작성 → 지도 교사 상담 → 기준 부합 여부 확인 후 승인</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <div class="step-title">정기 활동 수행 & Reflection 작성</div>
+              <div class="step-desc">활동 일지 + 전·중·후 성찰 작성 — 단순 기록이 아닌 내면 성장 과정</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <div class="step-title">CAS 프로젝트 수행</div>
+              <div class="step-desc">팀 협업 프로젝트 — 기획·실행·협업·문제 해결·성찰 전 과정 포함</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-body">
+              <div class="step-title">종합 Reflection & 포트폴리오 제출</div>
+              <div class="step-desc">18개월 전체 성장을 증명하는 포트폴리오 완성 → 공식 인증서 발급</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         SLIDE 5 · 7가지 학습 성과 (LO)
+    ══════════════════════════════════ -->
+    <section>
+      <div class="slide-wrap slide-content">
+        <div class="content-header">
+          <div class="content-icon">🎯</div>
+          <h2 class="content-title">
+            <small>Section 03</small>
+            7가지 학습 성과 (Learning Outcomes)
+          </h2>
+        </div>
+        <hr class="slide-rule" />
+
+        <div class="lo-grid">
+          <div class="lo-item">
+            <div class="lo-num">LO1</div>
+            <div class="lo-title">도전 수용</div>
+            <div class="lo-ko">강점 인식 & 성장 영역 개발</div>
+            <div class="lo-note">익숙하지 않은 영역에 도전, 약점을 인식하고 개선</div>
+          </div>
+          <div class="lo-item">
+            <div class="lo-num">LO2</div>
+            <div class="lo-title">새로운 기술 습득</div>
+            <div class="lo-ko">도전을 통해 새 역량 개발</div>
+            <div class="lo-note">활동 과정에서 구체적으로 배우고 발전시킨 능력</div>
+          </div>
+          <div class="lo-item">
+            <div class="lo-num">LO3</div>
+            <div class="lo-title">계획 및 실행</div>
+            <div class="lo-ko">CAS 경험 주도적으로 기획</div>
+            <div class="lo-note">활동을 스스로 기획하고 실행 단계를 밟아나가는 능력</div>
+          </div>
+          <div class="lo-item">
+            <div class="lo-num">LO4</div>
+            <div class="lo-title">인내력</div>
+            <div class="lo-ko">활동에 헌신 & 끈기 발휘</div>
+            <div class="lo-note">좌절·반복 속에서도 포기하지 않고 끝까지 완주</div>
+          </div>
+          <div class="lo-item">
+            <div class="lo-num">LO5</div>
+            <div class="lo-title">팀워크</div>
+            <div class="lo-ko">협업 기술 & 협동의 가치</div>
+            <div class="lo-note">역할 분담, 조율, 협업이 성과에 미치는 영향 인식</div>
+          </div>
+          <div class="lo-item">
+            <div class="lo-num">LO6</div>
+            <div class="lo-title">세계 문제 인식</div>
+            <div class="lo-ko">지역·세계 이슈에 행동으로 응답</div>
+            <div class="lo-note">활동이 지역사회·세계에 갖는 의미와 영향 성찰</div>
+          </div>
+          <div class="lo-item">
+            <div class="lo-num">LO7</div>
+            <div class="lo-title">윤리적 고려</div>
+            <div class="lo-ko">선택과 행동의 윤리 인식</div>
+            <div class="lo-note">활동 중 윤리적 딜레마, 선택 기준, 책임 의식 성찰</div>
+          </div>
+          <div class="lo-item" style="background:#e8f4fd; border-left-color:var(--gold);">
+            <div class="lo-num" style="color:rgba(0,0,0,.08);">📌</div>
+            <div class="lo-title" style="color:var(--blue);">CAS 프로젝트</div>
+            <div class="lo-ko">LO 4개 이상 충족 필수</div>
+            <div class="lo-note">일반 활동은 최소 1개 이상, 성찰에서 근거 명확히 제시</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         SLIDE 6 · 성찰 (Reflection)
+    ══════════════════════════════════ -->
+    <section>
+      <div class="slide-wrap slide-content">
+        <div class="content-header">
+          <div class="content-icon">✍️</div>
+          <h2 class="content-title">
+            <small>Section 04</small>
+            포트폴리오 & 성찰(Reflection)
+          </h2>
+        </div>
+        <hr class="slide-rule" />
+
+        <!-- Reflection Flow -->
+        <p style="font-size:.78rem; font-weight:600; color:var(--muted); letter-spacing:.1em; text-transform:uppercase; margin:0 0 .6rem;">성찰의 3시점</p>
+        <div class="reflect-flow" style="margin-bottom:1.2rem;">
+          <div class="reflect-node before">
+            <div class="reflect-node-label">활동 전</div>
+            <div class="reflect-node-title">기대 & 목표 설정</div>
+            <ul>
+              <li>이 활동을 통해 어떤 사람이 되고 싶은가?</li>
+              <li>하나님께서 나를 어디로 보내시는가?</li>
+            </ul>
+          </div>
+          <div class="reflect-arrow">→</div>
+          <div class="reflect-node during">
+            <div class="reflect-node-label">활동 중</div>
+            <div class="reflect-node-title">갈등 & 발견 기록</div>
+            <ul>
+              <li>어떤 갈등이 있었고, 어떻게 반응했나?</li>
+              <li>가장 보람을 느낀 순간은 언제인가?</li>
+            </ul>
+          </div>
+          <div class="reflect-arrow">→</div>
+          <div class="reflect-node after">
+            <div class="reflect-node-label">활동 후</div>
+            <div class="reflect-node-title">배움 & 변화 정리</div>
+            <ul>
+              <li>이 경험을 앞으로 어떻게 적용할 것인가?</li>
+              <li>진로·사명과 어떤 연결이 있는가?</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Format & Portfolio -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:.8rem;">
+          <div style="background:var(--light); border-radius:var(--radius); padding:.85rem 1rem;">
+            <div style="font-size:.78rem; font-weight:700; color:var(--navy); margin-bottom:.4rem;">📝 성찰 형식 (자유 선택)</div>
+            <ul class="bullet-list sm">
+              <li>글쓰기 — 에세이, 저널, 수필</li>
+              <li>이미지 — 사진 모음, 콜라주, 드로잉</li>
+              <li>영상 — 브이로그, 인터뷰 영상</li>
+              <li>다이어그램 — 마인드맵, 감정선 그래프</li>
+            </ul>
+          </div>
+          <div style="background:var(--light); border-radius:var(--radius); padding:.85rem 1rem;">
+            <div style="font-size:.78rem; font-weight:700; color:var(--navy); margin-bottom:.4rem;">📁 포트폴리오 구성</div>
+            <ul class="bullet-list sm">
+              <li>활동 제안서 (승인된 것)</li>
+              <li>정기 활동 일지 + 성찰 기록</li>
+              <li>사진·결과물·영상 등 증거 자료</li>
+              <li>CAS 프로젝트 보고서</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         SLIDE 7 · 성공 팁
+    ══════════════════════════════════ -->
+    <section>
+      <div class="slide-wrap slide-content">
+        <div class="content-header">
+          <div class="content-icon">🚀</div>
+          <h2 class="content-title">
+            <small>Section 05</small>
+            성공적인 CAS 이수를 위한 Tips
+          </h2>
+        </div>
+        <hr class="slide-rule" />
+
+        <div class="tips-grid">
+          <div class="tip-card">
+            <div class="tip-emoji">📅</div>
+            <div class="tip-title">일찍 시작하고, 꾸준히</div>
+            <div class="tip-body">18개월이라는 시간을 낭비하지 마세요. 11학년 1학기부터 바로 계획하고 시작하는 것이 가장 중요합니다.</div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-emoji">⚖️</div>
+            <div class="tip-title">C·A·S 균형 있게 설계</div>
+            <div class="tip-body">한 영역에 편중되지 않도록 처음부터 세 영역을 고르게 계획하세요. 융합 활동도 적극 활용하세요.</div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-emoji">📓</div>
+            <div class="tip-title">성찰은 즉시, 솔직하게</div>
+            <div class="tip-body">활동 직후 감정과 생각을 기록하세요. 나중에 몰아쓰면 내용이 얕아집니다. 정직한 내면의 목소리가 핵심!</div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-emoji">🎯</div>
+            <div class="tip-title">LO를 의식하며 활동</div>
+            <div class="tip-body">매 활동마다 "이번에 어떤 학습 성과를 달성할 수 있을까?"를 먼저 생각하고, 성찰에 그 근거를 명확히 쓰세요.</div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-emoji">👨‍🏫</div>
+            <div class="tip-title">교사와 자주 소통</div>
+            <div class="tip-body">CAS 담당 교사는 평가자가 아닌 멘토입니다. 활동 계획, 고민, 성찰 내용을 정기적으로 공유하세요.</div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-emoji">💡</div>
+            <div class="tip-title">진로·신앙과 연결</div>
+            <div class="tip-body">내 꿈과 신앙, 공동체 필요를 연결하는 CAS 활동은 훨씬 더 깊은 성찰과 성장을 이끌어냅니다.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem; background:#fff3e0; border-radius:var(--radius); padding:.7rem 1rem; font-size:.8rem; color:#b35c00; border-left:3px solid #b35c00;">
+          ⚠️ <strong>주의:</strong> 활동 제안서 미승인 상태에서 진행한 활동은 인정되지 않습니다. 반드시 사전 승인 후 시작하세요.
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         SLIDE 8 · Q&A
+    ══════════════════════════════════ -->
+    <section>
+      <div class="slide-wrap slide-qa">
+        <div class="qa-circle">Q&A</div>
+        <h2 class="qa-title">궁금한 점이 있나요?</h2>
+        <p class="qa-sub">
+          CAS에 대한 모든 질문을 환영합니다.<br>
+          시작이 반입니다 — 오늘 바로 첫 아이디어를 생각해 보세요! 🌱
+        </p>
+        <div class="qa-contacts">
+          <div class="qa-contact">
+            <strong>CAS 담당 교사</strong>
+            교무실 방문 / 면담 신청
+          </div>
+          <div class="qa-contact">
+            <strong>CAS 포트폴리오 플랫폼</strong>
+            학교 LMS 로그인 후 확인
+          </div>
+          <div class="qa-contact">
+            <strong>핸드북 자료</strong>
+            중앙기독고 CAS Handbook 참고
+          </div>
+        </div>
+        <p style="position:absolute; bottom:1.5rem; font-size:.7rem; color:rgba(0,0,0,.2);">중앙기독고등학교 · IB CAS Programme</p>
+      </div>
+    </section>
+
+  </div><!-- /.slides -->
+</div><!-- /.reveal -->
+
+<!-- Reveal.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    progress: true,
+    transition: 'slide',
+    transitionSpeed: 'default',
+    backgroundTransition: 'fade',
+    controls: true,
+    controlsTutorial: true,
+    keyboard: true,
+    overview: true,
+    touch: true,
+    loop: false,
+    autoPlayMedia: false,
+    width: 1200,
+    height: 700,
+    margin: 0.04,
+    minScale: 0.2,
+    maxScale: 2.0,
+    plugins: []
+  });
+</script>
+</body>
+</html>
